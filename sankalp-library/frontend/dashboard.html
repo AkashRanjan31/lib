@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sankalp Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Sankalp Library</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+                <div class="sidebar-sticky">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="dashboard">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="payments">Payments</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="seats">Seats</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="attendance">Attendance</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="notices">Notices</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="newspaper">Newspaper</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="settings">Settings</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="section">
+                    <h2>Dashboard Overview</h2>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Payment Status</h5>
+                                    <p class="card-text" id="paymentStatus">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Today's Attendance</h5>
+                                    <p class="card-text" id="todayAttendance">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Seat Status</h5>
+                                    <p class="card-text" id="seatStatus">Loading...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="user-profile-section mt-4">
+                        <h3>User Details</h3>
+                        <p><strong>Name:</strong> <span id="userName"></span></p>
+                        <p><strong>Email:</strong> <span id="userEmail"></span></p>
+                        <p><strong>Date of Joining:</strong> <span id="dateOfJoining"></span></p>
+                        <p><strong>Seat Number:</strong> <span id="seatNumber"></span></p>
+                        <p><strong>Membership Status:</strong> <span id="membershipStatus"></span></p>
+                    </div>
+                </div>
+
+                <!-- Payments Section -->
+                <div id="payments" class="section" style="display: none;">
+                    <h2>Payment Section</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Monthly Payment Status</h5>
+                            <p>Status: <span id="paymentStatusDetail">Loading...</span></p>
+                            <h6>Payment History</h6>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Due Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="paymentHistory">
+                                    <!-- Payment history will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seats Section -->
+                <div id="seats" class="section" style="display: none;">
+                    <h2>Seat Availability</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Seat Information</h5>
+                            <p>Total Seats: <span id="totalSeats"></span></p>
+                            <p>Available Seats: <span id="availableSeats"></span></p>
+                            <p>Booked Seats: <span id="bookedSeats"></span></p>
+                            <div id="seatsContainer">
+                                <!-- Seats will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Section -->
+                <div id="attendance" class="section" style="display: none;">
+                    <h2>Attendance Section</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Mark Today's Attendance</h5>
+                            <p class="text-muted">Date: <strong id="todayDate"></strong></p>
+                            <div class="mb-3">
+                                <button class="btn btn-success me-2" onclick="markAttendance('present')">Present</button>
+                                <button class="btn btn-danger" onclick="markAttendance('absent')">Absent</button>
+                            </div>
+                            <div class="alert alert-info" id="attendanceStatus" style="display: none;"></div>
+                            <h6 class="mt-4">Attendance Records</h6>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceRecords">
+                                    <!-- Attendance records will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notices Section -->
+                <div id="notices" class="section" style="display: none;">
+                    <h2>Notices</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Library Notices</h5>
+                            <p>Latest notices and announcements will be displayed here.</p>
+                            <!-- Add notices content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newspaper Section -->
+                <div id="newspaper" class="section" style="display: none;">
+                    <h2>Daily Newspaper</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Available Newspapers</h5>
+                            <ul class="list-group">
+                                <li class="list-group-item">The Times of India</li>
+                                <li class="list-group-item">Hindustan Times</li>
+                                <li class="list-group-item">The Hindu</li>
+                                <li class="list-group-item">Economic Times</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settings" class="section" style="display: none;">
+                    <h2>Settings</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Customize Your Experience</h5>
+
+                            <!-- Background Image Settings -->
+                            <div class="mb-4">
+                                <h6>Background Image</h6>
+                                <p class="text-muted">Choose a background image for your dashboard</p>
+
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-center">
+                                                <div class="bg-option" data-bg="default" style="width: 100%; height: 80px; background-color: #f8f9fa; border: 2px solid #007bff; cursor: pointer; border-radius: 5px; display: flex; align-items: center; justify-content: center;">
+                                                    <span class="text-muted">Default</span>
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-primary mt-2 w-100" onclick="setBackground('default')">Select</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-center">
+                                                <div class="bg-option" data-bg="library1" style="width: 100%; height: 80px; background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=80&fit=crop'); background-size: cover; background-position: center; border: 2px solid #dee2e6; cursor: pointer; border-radius: 5px;">
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-primary mt-2 w-100" onclick="setBackground('library1')">Select</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-center">
+                                                <div class="bg-option" data-bg="library2" style="width: 100%; height: 80px; background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=80&fit=crop'); background-size: cover; background-position: center; border: 2px solid #dee2e6; cursor: pointer; border-radius: 5px;">
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-primary mt-2 w-100" onclick="setBackground('library2')">Select</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3 mb-3">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-center">
+                                                <div class="bg-option" data-bg="nature" style="width: 100%; height: 80px; background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&h=80&fit=crop'); background-size: cover; background-position: center; border: 2px solid #dee2e6; cursor: pointer; border-radius: 5px;">
+                                                </div>
+                                                <button class="btn btn-sm btn-outline-primary mt-2 w-100" onclick="setBackground('nature')">Select</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3">
+                                    <button class="btn btn-secondary" onclick="resetBackground()">Reset to Default</button>
+                                </div>
+                            </div>
+
+                            <!-- Other Settings -->
+                            <div class="mb-4">
+                                <h6>Theme Preferences</h6>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="darkMode" onchange="toggleDarkMode()">
+                                    <label class="form-check-label" for="darkMode">
+                                        Enable Dark Mode (Coming Soon)
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <strong>Note:</strong> Your background preferences are saved locally in your browser.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
