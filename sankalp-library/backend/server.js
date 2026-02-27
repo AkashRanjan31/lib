@@ -22,6 +22,7 @@ mongoose.connect(mongoURI, {
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
+app.use('/api/users', require('./routes/users'));
 app.use('/api/payments', require('./routes/payments'));
 app.use('/api/seats', require('./routes/seats'));
 app.use('/api/attendance', require('./routes/attendance'));
